@@ -1,45 +1,31 @@
-/* Converted from the original reference CSS to SCSS */
+/* INM320 Assignment 3 SCSS */
 
-$fontBody: "Quando", serif;
-$fontHeading: "Josefin Sans", sans-serif;
+/* VARIABLES */
+$primary-color: #324360;
+$accent-color: #35c4ce;
+$text-color: #787878;
+$dark-color: #111111;
+$muted-color: #999999;
+$breakpoint: 650px;
 
-$sizeBase: 15px;
+/* MIXINS */
+@mixin hover-color($color) {
+  &:hover {
+    color: $color;
+  }
+}
 
-$colorText: #787878;
-$colorLink: #111111;
-$colorLinkHover: #999999;
-
-$colorNav: #324360;
-$colorAccent: #35c4ce;
-
-$footerBg: #eaf2ff;
-$footerText: #989898;
-
-$subNavBg: #f0f0f0;
-$subNavBorder: #e9e9e9;
-
-$white: #ffffff;
-$black: #000;
-
-$containerMobile: 94%;
-$containerDesktop: 90%;
-
-$bpMd: 650px;
-
-@mixin flexCenter($justify: center, $align: center) {
+@mixin center-flex {
   display: flex;
-  justify-content: $justify;
-  align-items: $align;
+  justify-content: center;
+  align-items: center;
 }
 
-@mixin smooth($prop: all, $time: 0.2s, $ease: ease) {
-  transition: #{$prop} #{$time} #{$ease};
-}
-
+/* Base */
 body {
-  font-family: $fontBody;
-  font-size: $sizeBase;
-  color: $colorText;
+  font-family: Quando;
+  font-size: 15px;
+  color: $text-color;
 }
 
 img {
@@ -55,12 +41,10 @@ p {
 a {
   font-weight: 400;
   text-decoration: none;
-  color: $colorLink;
-  @include smooth(all, 0.2s);
+  color: $dark-color;
+  transition: .20s;
 
-  &:hover {
-    color: $colorLinkHover;
-  }
+  @include hover-color($muted-color);
 }
 
 h1,
@@ -71,11 +55,11 @@ h5,
 h6 {
   margin-top: 25px;
   margin-bottom: 20px;
-  font-family: $fontHeading;
+  font-family: 'Josefin Sans', sans-serif;
   font-weight: 400;
   line-height: 1.3em;
   word-wrap: break-word;
-  color: $colorLink;
+  color: $dark-color;
 }
 
 h1 { font-size: 37px; }
@@ -86,13 +70,13 @@ h5 { font-size: 18px; }
 h6 { font-size: 15px; }
 
 .container {
-  width: $containerMobile;
+  width: 94%;
   margin: 0 auto;
 }
 
 /* header and main nav */
 header {
-  font-family: $fontHeading;
+  font-family: 'Josefin Sans', sans-serif;
 
   nav {
     ul {
@@ -109,7 +93,7 @@ header {
 /* posts */
 article {
   margin-bottom: 50px;
-  @include flexCenter(flex-start, stretch);
+  display: flex;
   flex-wrap: wrap;
 }
 
@@ -121,18 +105,16 @@ article {
   margin-top: 0;
 
   a {
-    color: $colorNav;
+    color: $primary-color;
     text-transform: uppercase;
     font-size: 26px;
     font-weight: 900;
     margin-top: 15px;
     margin-bottom: 15px;
     line-height: 1.3em;
-    @include smooth(all, 0.3s);
+    transition: all .3s ease;
 
-    &:hover {
-      color: $colorAccent;
-    }
+    @include hover-color($accent-color);
   }
 }
 
@@ -140,16 +122,16 @@ article {
 footer {
   padding: 30px 0;
   text-align: center;
-  background: $footerBg;
-  color: $footerText;
+  background: #eaf2ff;
+  color: #989898;
 }
 
 #footer {
   a {
-    color: $footerText;
+    color: #989898;
 
     &:hover {
-      color: $colorLink;
+      color: $dark-color;
     }
   }
 }
@@ -180,96 +162,78 @@ footer {
 #footer-copyright {
   padding: 20px 0;
   font-size: 12px;
-  color: $footerText;
+  color: #989898;
 }
 
-@media only screen and (min-width: $bpMd) {
+@media only screen and (min-width: $breakpoint) {
   .container {
-    width: $containerDesktop;
+    width: 90%;
   }
 
   header {
     nav {
       max-width: 1170px;
       margin: 0 auto;
-      @include flexCenter(center, center);
+      @include center-flex;
       height: 60px;
 
       ul {
         display: flex;
+      }
+
+      li {
+        margin: 0 15px;
+        position: relative;
+        line-height: 24px;
+      }
+
+      a {
+        font-family: 'Josefin Sans', sans-serif;
+        color: $primary-color;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 900;
+
+        @include hover-color($accent-color);
+      }
+
+      /* sub nav */
+      ul ul {
+        visibility: hidden;
+        opacity: 0;
+        display: block;
+        position: absolute;
+        z-index: 9999;
+        left: 0;
+        background: #f0f0f0;
+        transition: all 0.2s ease-out;
 
         li {
-          margin: 0 15px;
-          position: relative;
-          line-height: 24px;
-
-          &.menu-item-has-children > a::after {
-            margin-left: 7px;
-            font-family: "Font Awesome 5 Free";
-            font-size: 13px;
-            color: $colorNav;
-            content: "\f078";
-          }
-
-          &:hover {
-            ul {
-              visibility: visible;
-              opacity: 1;
-            }
-          }
+          border-top: 1px solid #e9e9e9;
+          margin: 0;
         }
 
         a {
-          font-family: $fontHeading;
-          color: $colorNav;
+          display: block;
+          color: $dark-color;
+          min-width: 175px;
+          margin: 0;
+          padding: 20px 10px;
+          line-height: 1.4em;
           letter-spacing: 1px;
-          text-transform: uppercase;
-          font-size: 12px;
-          font-weight: 900;
+          transition: .35s;
 
           &:hover {
-            color: $colorAccent;
+            background: #ffffff;
+            color: #000;
           }
         }
+      }
 
-        .current-menu-item {
-          a {
-            border-bottom: 2px solid $colorNav;
-          }
-        }
-
-        /* sub nav */
-        ul {
-          visibility: hidden;
-          opacity: 0;
-          display: block;
-          position: absolute;
-          z-index: 9999;
-          left: 0;
-          background: $subNavBg;
-          @include smooth(all, 0.2s, ease-out);
-
-          li {
-            border-top: 1px solid $subNavBorder;
-            margin: 0;
-          }
-
-          a {
-            display: block;
-            color: $colorLink;
-            min-width: 175px;
-            margin: 0;
-            padding: 20px 10px;
-            line-height: 1.4em;
-            letter-spacing: 1px;
-            @include smooth(all, 0.35s);
-
-            &:hover {
-              background: $white;
-              color: $black;
-            }
-          }
-        }
+      ul li:hover ul {
+        visibility: visible;
+        opacity: 1;
       }
     }
   }
@@ -285,10 +249,10 @@ footer {
     margin-bottom: 0;
 
     img {
-      @include smooth(transform, 3.5s, ease-in-out);
+      transition: transform 3.5s ease-in-out;
 
       &:hover {
-        transform: scale(1.5, 1.5);
+        transform: scale(1.5,1.5);
       }
     }
   }
